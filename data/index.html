@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Actors — ARGUS</title>
+<meta name="description" content="Ready-made Apify actors for public data: Google Ads Transparency, SEC EDGAR, USAspending contracts, Grants.gov, ClinicalTrials.gov and Saudi Etimad tenders. Pay per result, no login.">
+<style>
+ :root{--bg:#05060a;--panel:#0e121a;--line:#1e242e;--fg:#e9edf0;--muted:#95a0ae;--gold:#d9a24a;--gold2:#f0c67a}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;line-height:1.6}
+ a{color:var(--gold);text-decoration:none}
+ .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+ header{border-bottom:1px solid var(--line);padding:18px 0}
+ .nav{display:flex;justify-content:space-between;align-items:center}
+ .brand{font-weight:700;letter-spacing:.22em;color:var(--gold)}
+ nav a{color:var(--muted);margin-left:20px;font-size:14px}
+ .hero{padding:58px 0 10px}
+ .kicker{color:var(--gold);letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+ h1{font-size:40px;line-height:1.12;margin:12px 0 12px;letter-spacing:-.02em}
+ .lead{color:var(--muted);max-width:760px;font-size:17px}
+ .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:34px 0}
+ .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+ .icon{width:56px;height:56px;border-radius:14px;border:1px solid rgba(217,162,74,.5);display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;color:var(--gold2);font-weight:700;font-size:15px;flex:0 0 56px}
+ h3{margin:0 0 6px;font-size:19px}
+ p{margin:0 0 10px;color:#c9d1db;font-size:14px}
+ .price{font-family:Consolas,monospace;font-size:13px;color:var(--gold2)}
+ footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--muted);font-size:12.5px}
+ @media (max-width:820px){.grid{grid-template-columns:1fr} h1{font-size:30px}}
+</style></head><body>
+<header><div class="wrap nav">
+  <div class="brand">ARGUS</div>
+  <nav><a href="/">Home</a><a href="/products/">Products</a><a href="/services/">Services</a><a href="/data/">Data</a><a href="/blog/">Notes</a><a href="mailto:hanwr28@yahoo.com">Contact</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">Data actors · pay per result</div>
+  <h1>Public data, as rows you can use.</h1>
+  <p class="lead">Six ready-made actors on Apify. Each one returns clean JSON: no login, no API keys to chase, no monthly minimum. You pay per result, and the price is written on the page before you run anything.</p>
+</div>
+
+<div class="wrap grid">
+  <a class="card" href="https://apify.com/hanwr28/google-ads-transparency-scraper" target="_blank" rel="noopener">
+    <div class="icon">ADS</div>
+    <div><h3>Google Ads Transparency</h3>
+    <p>Every ad an advertiser runs: creative preview, format, first and last shown dates, variants, region.</p>
+    <div class="price">$2.00 / 1,000 ads</div></div>
+  </a>
+  <a class="card" href="https://apify.com/hanwr28/sec-edgar-filings-extractor" target="_blank" rel="noopener">
+    <div class="icon">SEC</div>
+    <div><h3>SEC EDGAR Filings</h3>
+    <p>10-K, 10-Q, 8-K, Form 4 and 13F for any US ticker or CIK, with document links and dates.</p>
+    <div class="price">$0.50 / 1,000 rows</div></div>
+  </a>
+  <a class="card" href="https://apify.com/hanwr28/government-contracts-awards" target="_blank" rel="noopener">
+    <div class="icon">USA</div>
+    <div><h3>USAspending Contracts</h3>
+    <p>Federal contract awards with amounts, agency, recipient, NAICS and place of performance.</p>
+    <div class="price">$2.00 / 1,000 awards</div></div>
+  </a>
+  <a class="card" href="https://apify.com/hanwr28/federal-grants-opportunities" target="_blank" rel="noopener">
+    <div class="icon">GR</div>
+    <div><h3>Grants.gov Opportunities</h3>
+    <p>Funding opportunities by agency or category: award range, eligibility, closing dates.</p>
+    <div class="price">$1.50 / 1,000 rows</div></div>
+  </a>
+  <a class="card" href="https://apify.com/hanwr28/clinical-trials-gov-parser" target="_blank" rel="noopener">
+    <div class="icon">CT</div>
+    <div><h3>ClinicalTrials.gov</h3>
+    <p>Trial records by condition, sponsor or phase: NCT id, status, enrollment, locations, dates.</p>
+    <div class="price">$1.00 / 1,000 trials</div></div>
+  </a>
+  <a class="card" href="https://apify.com/hanwr28/etimad-tenders" target="_blank" rel="noopener">
+    <div class="icon">ET</div>
+    <div><h3>Etimad Saudi Tenders</h3>
+    <p>Saudi government tenders: reference, entity, activity, deadlines in Gregorian and Hijri, booklet price.</p>
+    <div class="price">$0.90 / 1,000 tenders</div></div>
+  </a>
+</div>
+
+<div class="wrap">
+  <p class="lead">Need a data set that is not on this list? Send one paragraph to <a href="mailto:hanwr28@yahoo.com">hanwr28@yahoo.com</a> and you get an answer with a price, or an honest no.</p>
+</div>
+
+<footer><div class="wrap">ARGUS · hanwr28@yahoo.com · Actors run on Apify · prices per 1,000 results</div></footer>
+</body></html>
