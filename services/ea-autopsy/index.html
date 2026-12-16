@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EA Autopsy — ARGUS Trading Systems</title>
+<meta name="description" content="An engineering report on why your Expert Advisor fails: code, risk settings and execution, delivered in 3 to 7 business days with a fingerprint.">
+<style>
+ :root{--bg:#05060a;--panel:#0e121a;--line:#20262f;--fg:#e9edf3;--muted:#9aa4b2;--gold:#e7ae4c;--gold2:#f2c877}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;line-height:1.65}
+ a{color:var(--gold);text-decoration:none}
+ .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+ header{border-bottom:1px solid var(--line);padding:18px 0}
+ .nav{display:flex;justify-content:space-between;align-items:center}
+ .brand{font-weight:700;letter-spacing:.22em;color:var(--gold)}
+ nav a{color:var(--muted);margin-left:22px;font-size:14px}
+ .hero{padding:64px 0 30px}
+ .kicker{color:var(--gold);letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+ h1{font-size:44px;line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
+ h1 span{color:var(--gold)}
+ .lead{color:var(--muted);max-width:820px;font-size:17px}
+ .meta{display:flex;gap:26px;margin-top:22px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+ .meta b{color:var(--fg)}
+ .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0 10px}
+ .tier{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;position:relative}
+ .tier-feature{border-color:var(--gold);box-shadow:0 0 0 1px rgba(231,174,76,.25) inset}
+ .badge{position:absolute;top:-11px;right:16px;background:var(--gold);color:#151008;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.06em}
+ h3{margin:0 0 8px;font-size:19px;letter-spacing:.02em}
+ .tprice{font-size:36px;color:var(--gold2);font-family:Consolas,monospace}
+ .tprice small{font-size:13px;color:var(--muted)}
+ .tdays{color:var(--muted);font-size:13px;margin-bottom:14px}
+ .tier ul{padding-left:18px;margin:0 0 18px;color:#cfd6e0;font-size:14px}
+ .tier li{margin:7px 0}
+ .btn{display:inline-block;background:var(--gold);color:#151008;font-weight:700;padding:11px 16px;border-radius:8px;font-size:14px}
+ .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin:44px 0}
+ .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+ .panel h2{font-size:13px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:0 0 14px}
+ .panel ul{margin:0;padding-left:18px;color:#cfd6e0;font-size:14.5px}
+ .panel li{margin:8px 0}
+ .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ .steps li{counter-increment:s;margin:14px 0;padding-left:38px;position:relative;color:#cfd6e0;font-size:14.5px}
+ .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:rgba(231,174,76,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+ .note{color:var(--muted);font-size:13px}
+ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0;color:var(--muted);font-size:12.5px}
+ @media (max-width:900px){.tiers{grid-template-columns:1fr} .grid2{grid-template-columns:1fr} h1{font-size:32px}}
+</style></head><body>
+<header><div class="wrap nav">
+  <div class="brand">ARGUS</div>
+  <nav><a href="/">Home</a><a href="/products/">Products</a><a href="/services/">Services</a><a href="/services/ea-autopsy/">Autopsy</a><a href="/blog/">Notes</a><a href="mailto:hanwr28@yahoo.com">Contact</a></nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">Service · fixed price · fixed scope</div>
+  <h1>Your EA is not broken. <span>It is doing something you never saw.</span></h1>
+  <p class="lead">ARGUS Autopsy is an engineering report on an Expert Advisor you already own: what the code really does, which risk settings contradict the strategy, and what the trade log proves. Delivered in 3 to 7 business days, signed with a fingerprint so it can be checked later.</p>
+  <p class="note" style="margin-top:10px">Not sure what to send? <a href="/services/ea-autopsy/intake/">Open the intake checklist →</a></p>
+  <div class="meta">
+    <div><b>No live access</b> · files only</div>
+    <div><b>No profit promises</b> · measurement only</div>
+    <div><b>Fingerprint</b> on every report</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="tiers">
+    <div class="tier">
+      
+      <h3>Snapshot</h3>
+      <div class="tprice">$99<small> USD</small></div>
+      <div class="tdays">3 business days</div>
+      <ul><li>Static code review against a 12-point checklist</li><li>Risk settings checked against the declared strategy</li><li>Top 5 defects with file and line</li><li>Short verdict: repair, rebuild, or stop using it</li><li>6-8 page PDF, fingerprint on the last page</li></ul>
+      <a class="btn" href="mailto:hanwr28@yahoo.com?subject=ARGUS%20Autopsy%20-%20Snapshot">Start with Snapshot</a>
+    </div>
+    <div class="tier tier-feature">
+      <span class='badge'>most chosen</span>
+      <h3>Full Autopsy</h3>
+      <div class="tprice">$249<small> USD</small></div>
+      <div class="tdays">5 business days</div>
+      <ul><li>Everything in Snapshot</li><li>Trade log or backtest forensics: expectancy, drawdown, outliers</li><li>Curve-fit checks on the parameters</li><li>Execution assumptions: spread, commission, slippage, gaps</li><li>10-15 pages plus one revision round</li></ul>
+      <a class="btn" href="mailto:hanwr28@yahoo.com?subject=ARGUS%20Autopsy%20-%20Full Autopsy">Order Full Autopsy</a>
+    </div>
+    <div class="tier">
+      
+      <h3>Forensic Plus</h3>
+      <div class="tprice">$499<small> USD</small></div>
+      <div class="tdays">7 business days</div>
+      <ul><li>Everything in Full Autopsy</li><li>Tick replay on two symbols</li><li>Live against backtest drift comparison</li><li>45 minute call with the reviewer</li><li>20+ pages, two revision rounds</li></ul>
+      <a class="btn" href="mailto:hanwr28@yahoo.com?subject=ARGUS%20Autopsy%20-%20Forensic Plus">Book Forensic Plus</a>
+    </div></div>
+  <p class="note">Prices are per product, one symbol profile. A second product reviewed in the same order gets 30% off. The free EA Risk Auditor on MQL5 is the quick self-check that comes before this service.</p>
+</div>
+
+<div class="wrap grid2">
+  <div class="panel">
+    <h2>What the report contains</h2>
+    <ul>
+      <li>Identity: files, versions, broker profile, scope.</li>
+      <li>Executive summary with a verdict: repair, rebuild, stop using.</li>
+      <li>Findings table: severity, file and line, impact, suggested fix.</li>
+      <li>Numbers: expectancy, drawdown, outliers, parameter sensitivity.</li>
+      <li>Execution assumptions: spread, commission, slippage, gaps.</li>
+      <li>Method and limits, written plainly.</li>
+      <li>Fingerprint: an FNV-1a hash of the findings, so edits are visible.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>How it runs</h2>
+    <ol class="steps">
+      <li>You send the files: EA, settings, backtest report or trade log, broker profile.</li>
+      <li>Within 24 hours we confirm the scope or ask for what is missing.</li>
+      <li>Work starts after the price and the deadline are agreed.</li>
+      <li>You receive the PDF and the numbers appendix.</li>
+      <li>One revision round on Full Autopsy and above.</li>
+    </ol>
+    <p class="note">Fixing the code is a separate hourly job, quoted only after the report.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>What this service does not do</h2>
+    <ul>
+      <li>It does not sell a strategy, a signal, or a promise of profit.</li>
+      <li>It does not touch your live account or ask for investor access.</li>
+      <li>It does not rewrite the EA inside the report price.</li>
+      <li>It does not judge the market; it judges the delivered files.</li>
+    </ul>
+  </div>
+</div>
+
+<footer><div class="wrap">ARGUS Trading Systems · engineering reports for trading software · hanwr28@yahoo.com</div></footer>
+</body></html>

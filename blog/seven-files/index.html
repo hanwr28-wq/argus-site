@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven files and one hard question — ARGUS Notes</title>
+<meta name="description" content="How to audit an Expert Advisor you already own: seven files, four checks you can run yourself, and the twelve points a full review covers.">
+<link rel="canonical" href="https://hassan-bot.com/blog/seven-files/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Seven files and one hard question","description":"How to audit an Expert Advisor you already own.","datePublished":"2026-12-16","author":{"@type":"Organization","name":"ARGUS Trading Systems"},"publisher":{"@type":"Organization","name":"ARGUS Trading Systems"},"mainEntityOfPage":"https://hassan-bot.com/blog/seven-files/"}</script>
+<style>
+ :root{--bg:#05060a;--panel:#0e121a;--line:#20262f;--fg:#e9edf3;--muted:#9aa4b2;--gold:#e7ae4c;--gold2:#f2c877}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--fg);font-family:'Segoe UI',Arial,sans-serif;line-height:1.75}
+ a{color:var(--gold);text-decoration:none}
+ .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+ header{border-bottom:1px solid var(--line);padding:18px 0}
+ .nav{display:flex;justify-content:space-between;align-items:center}
+ .brand{font-weight:700;letter-spacing:.22em;color:var(--gold)}
+ nav a{color:var(--muted);margin-left:22px;font-size:14px}
+ article{max-width:740px;margin:0 auto;padding:44px 0 20px}
+ .kicker{color:var(--gold);letter-spacing:.18em;font-size:11.5px;text-transform:uppercase}
+ h1{font-size:40px;line-height:1.14;margin:12px 0 10px;letter-spacing:-.02em}
+ .byline{color:var(--muted);font-size:13px;margin-bottom:30px}
+ article h2{font-size:21px;margin:38px 0 10px;color:var(--gold2)}
+ article h3{font-size:17px;margin:26px 0 8px;color:var(--gold)}
+ article p{margin:0 0 17px;color:#d7dde7;font-size:17px}
+ article strong{color:#fff}
+ article code{font-family:Consolas,monospace;background:#12161f;border:1px solid #262d3a;padding:1px 6px;border-radius:5px;font-size:14px;color:var(--gold2)}
+ article ol{padding-left:22px;color:#d7dde7;font-size:17px}
+ article li{margin:8px 0}
+ .cta{margin:44px auto 10px;max-width:740px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+ .cta h3{margin:0 0 8px;color:var(--gold);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+ .cta p{margin:0 0 14px;color:#cfd6e0;font-size:15.5px}
+ .btn{display:inline-block;background:var(--gold);color:#151008;font-weight:700;padding:10px 15px;border-radius:8px;font-size:14px}
+ footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0;color:var(--muted);font-size:12.5px}
+ .list a.post{display:block;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0;background:var(--panel)}
+ .list a.post b{display:block;font-size:20px;color:var(--fg);margin-bottom:6px}
+ .list a.post span{color:var(--muted);font-size:14px}
+ @media(max-width:760px){h1{font-size:30px} article{padding:28px 0}}
+</style></head><body>
+<header><div class="wrap nav">
+  <div class="brand">ARGUS</div>
+  <nav><a href="/">Home</a><a href="/products/">Products</a><a href="/services/ea-autopsy/">EA Autopsy</a><a href="/blog/">Notes</a><a href="mailto:hanwr28@yahoo.com">Contact</a></nav>
+</div></header>
+<article>
+  <div class="kicker">Notes · EA audit</div>
+  <h1>Seven files and one hard question</h1>
+  <div class="byline">ARGUS Trading Systems · 16 December 2026 · 1137 words</div>
+  <p>A trader sent me an EA last month. Five good months, then three weeks that gave back eleven. His message ended with &quot;so the strategy is dead, right?&quot;</p>
+<p>Maybe. But before anyone buries a strategy, there is a cheaper question: does the program do what you think it does? That question has an answer in the files you already have, and it takes less time than building the next robot.</p>
+<h2>What an audit is, and what it is not</h2>
+<p>An audit is not a profit forecast. Nobody can tell you whether the next 200 trades win. What an audit can tell you is whether the code, the settings and the broker agree with each other. In my experience the disagreements are where the money goes, not in the market call.</p>
+<p>Two kinds of failure live in every EA. The idea is wrong, or the implementation contradicts the idea. The first one is expensive to discover and needs research. The second one is cheap to find, and it is the one that quietly eats accounts: a stop that never reaches the server, a lot size computed from the wrong balance, a filter that reads the wrong clock.</p>
+<h2>The seven inputs</h2>
+<p>You do not need access to my account or anyone else&#x27;s. Seven files, all copied from your own terminal folder, cover almost every case:</p>
+<ol>
+<li>The compiled <code>.ex5</code>. This is what actually runs.</li>
+<li>The <code>.mq5</code> source, when you have it. The source shows intent, the binary shows reality. Reading both is faster than reading one.</li>
+<li>The <code>.set</code> file you actually load. Not the defaults, not the version you saved in March.</li>
+<li>A Strategy Tester report, or a CSV trade log with one row per trade.</li>
+<li>A statement export from the account where it traded.</li>
+<li>The broker profile: spread type, commission per lot, stops level, freeze level, netting or hedging.</li>
+<li>One question you want answered first. Not &quot;is it good&quot; - one question, like &quot;why did my worst loss triple my intended risk&quot;.</li>
+</ol>
+<p>That last item decides what gets checked first. A report that answers the wrong question is expensive paper.</p>
+<h2>Four checks you can run this afternoon</h2>
+<p>Before paying anyone, including me, you can do most of the damage yourself.</p>
+<p><strong>Check the risk math against the statement.</strong> On EURUSD, 0.10 lot is roughly one dollar per pip. A 20 pip stop is 20 dollars of risk. Now open the statement and find the five worst losses. If a single loss is three times the number you just computed, sizing is broken somewhere: either the lot grew, or the stop was never where you thought. This one check has found more defects for me than any code reading.</p>
+<p><strong>Check the stop policy at the broker.</strong> Every broker has a minimum distance between price and stop, and many brokers add a freeze zone where stops cannot be modified at all. An EA that sends a stop inside either zone gets a rejection it may not handle. The position keeps living with no protection, and the log line says &quot;done&quot; because the request was sent, not accepted.</p>
+<p><strong>Check what the backtest assumed about costs.</strong> A scalper tested with zero commission and half a pip of spread is a guess dressed as a test. Compare the average trade in the tester with the average trade in the statement over the same period. The difference is your cost model error, and for a 5 pip target it decides everything.</p>
+<p><strong>Check the clock.</strong> Sessions, news windows and rollover all depend on server time, and server time is rarely your time. I have seen a &quot;London session&quot; filter written in local time trade Frankfurt mornings and call it London. The trade log timestamps show it in thirty seconds.</p>
+<p>None of this needs code. All of it needs the files.</p>
+<h2>The twelve points, if you want the full pass</h2>
+<p>When I review a file properly, the checklist does not change much:</p>
+<p>risk sizing; lot rounding and minimum lot; symbol checks before sending; error handling on every trade request; retry logic and what it does on a requote; slippage and spread assumptions; server time versus local time; partial closes and what happens to the remaining volume; position stacking and the magic number policy; broker limits (stops, freeze, volume cap); edge cases (zero spread, negative spread, gap through the stop); and release hygiene (debug prints, hardcoded paths, leftover test code).</p>
+<p>Twelve points, maybe two hours for a small utility. The output is a list of findings with a file and a line for each one, ordered by what costs money first.</p>
+<h2>A finding worth describing</h2>
+<p>One tool I reviewed had a single job: repair stops that were missing or too close. It did that job. Then it hit a case where the broker&#x27;s minimum distance was larger than the position&#x27;s current stop, and the tool pushed the stop further from price to satisfy the broker.</p>
+<p>The risk on that trade quietly doubled, and nothing in the log line said so.</p>
+<p>That is the shape of most defects I find: the action works, the consequence is invisible. A report is useful mostly because it makes the consequence visible in one place.</p>
+<h2>Why the report carries a fingerprint</h2>
+<p>Any PDF can be edited. If a seller and a buyer argue six months later about what the audit said, a fingerprint settles it: a hash of the findings table, printed on the last page. Change one finding, the number changes. Small feature. It turns a document into something you can point at six months later.</p>
+<h2>What to do with the verdict</h2>
+<p>There are three ways out.</p>
+<p>Repair, when the findings are local: stops, sizing, sessions, error handling. Most EAs I see land here, and the fixes are days, not months.</p>
+<p>Rebuild, when the architecture contradicts the strategy. A grid with no equity guard is not a bug to patch, it is a design decision that needs to be reversed.</p>
+<p>Retire, when the numbers came from the sample period and nothing else. That verdict is unpleasant and it is the cheapest one to hear early.</p>
+<h2>If you want it done for you</h2>
+<p>I run a fixed-price audit under the ARGUS name. Three tiers: a code and settings review, a full pass with trade-log forensics, and a version with tick replay and a call. Scope, price and delivery time are agreed before any work starts, and the report always ends with the fingerprint.</p>
+<p>If you would rather start on your own, the free EA Risk Auditor on MQL5 scores your risk configuration in a couple of minutes. Run it first. If it comes back clean and the account still bleeds, the problem is deeper than settings, and that is exactly the case the audit is for.</p>
+</article>
+<div class="cta">
+  <h3>If you want it done for you</h3>
+  <p>Fixed-price audit: code and settings, trade-log forensics, or tick replay. Scope, price and delivery time agreed before any work starts.</p>
+  <a class="btn" href="/services/ea-autopsy/">See the audit service</a>
+</div>
+<footer><div class="wrap">© 2026 ARGUS Trading Systems · hassan-bot.com · <a href="/products/">Products</a></div></footer>
+</body></html>

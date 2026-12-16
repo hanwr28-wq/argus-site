@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live demo — ARGUS Trading Systems</title>
+<meta name="description" content="Try the ARGUS logic in your browser: position sizer with commission, source audit with line references, and a drawdown guard. Everything runs locally, nothing is sent anywhere." />
+<link rel="icon" href="/assets/icon.png" />
+<link rel="canonical" href="https://hassan-bot.com/demo/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060a; --surface:rgba(255,255,255,.028); --surface-2:rgba(255,255,255,.055);
+    --line:rgba(231,174,76,.18); --line-soft:rgba(255,255,255,.08);
+    --gold:#e7ae4c; --gold-2:#f6cf8a; --gold-dim:#a97c33;
+    --text:#f2f1ee; --muted:#9aa0ab; --muted-2:#6c727d;
+    --ok:#57d38c; --bad:#ff6b6b; --warn:#f0b23f;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:rgba(231,174,76,.28)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line-soft);background:rgba(5,6,10,.85);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+  .bar{display:flex;align-items:center;gap:18px;height:76px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:46px;width:auto}
+  .brand b{font-size:19px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+  .brand span{display:block;font-size:9px;letter-spacing:.34em;color:var(--muted-2);margin-top:2px}
+  nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px;color:var(--muted)}
+  nav a:hover{color:var(--gold-2)}
+  .hero{padding:64px 0 26px}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+  h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:16px 0 14px;font-weight:600;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{color:var(--muted);max-width:760px;font-size:16.5px}
+  .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+        padding:7px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gold-2);background:rgba(231,174,76,.06)}
+  .tabs{display:flex;gap:8px;margin:34px 0 0;flex-wrap:wrap}
+  .tab{cursor:pointer;border:1px solid var(--line-soft);background:var(--surface);color:var(--muted);
+       padding:12px 20px;border-radius:12px 12px 0 0;font-size:14px;border-bottom:none}
+  .tab[aria-selected="true"]{color:var(--gold);border-color:var(--line);background:var(--surface-2)}
+  .panel{border:1px solid var(--line);border-radius:0 14px 14px 14px;background:var(--surface);padding:26px;margin-bottom:70px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}nav{display:none}}
+  h3{margin:0 0 6px;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .hint{color:var(--muted-2);font-size:13px;margin:0 0 18px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:14px 0 6px;font-family:var(--mono);letter-spacing:.06em}
+  input[type=number],input[type=text],textarea,select{
+    width:100%;background:#080a10;border:1px solid var(--line-soft);color:var(--text);
+    border-radius:9px;padding:11px 13px;font-family:var(--mono);font-size:13.5px;outline:none}
+  input:focus,textarea:focus{border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(231,174,76,.10)}
+  textarea{min-height:230px;resize:vertical;line-height:1.5}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .out{margin-top:18px;border:1px solid var(--line-soft);border-radius:12px;background:#070910;padding:18px}
+  .big{font-family:var(--mono);font-size:34px;color:var(--gold);letter-spacing:-.02em}
+  .sub{font-family:var(--mono);font-size:12px;color:var(--muted-2)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;margin-top:12px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line-soft);color:var(--muted)}
+  th{color:var(--muted-2);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  td b{color:var(--text);font-weight:500}
+  .score{display:flex;align-items:baseline;gap:14px;font-family:var(--mono)}
+  .score .n{font-size:52px;line-height:1;color:var(--bad)}
+  .score .n.ok{color:var(--ok)}
+  .find{font-family:var(--mono);font-size:12.8px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.05);display:flex;gap:10px}
+  .find .ln{color:var(--gold-dim);min-width:46px}
+  .find.hi{color:#ff8a8a}
+  .find.warn{color:var(--warn)}
+  .find.ok{color:var(--ok)}
+  button{cursor:pointer;border:1px solid var(--line);background:rgba(231,174,76,.10);color:var(--gold-2);
+         padding:12px 22px;border-radius:10px;font-family:var(--sans);font-size:14px;transition:.18s}
+  button:hover{background:rgba(231,174,76,.18)}
+  button.ghost{background:transparent;color:var(--muted)}
+  .lock{margin-top:16px;border:1px solid rgba(255,107,107,.5);background:rgba(255,107,107,.08);color:#ffb3b3;
+        border-radius:12px;padding:16px;font-family:var(--mono);font-size:13px;display:none}
+  .lock.on{display:block}
+  .log{font-family:var(--mono);font-size:12px;color:var(--muted-2);max-height:190px;overflow:auto;margin-top:12px;white-space:pre-wrap}
+  footer{border-top:1px solid var(--line-soft);padding:30px 0 60px;color:var(--muted-2);font-size:12.5px}
+  footer a{color:var(--gold-dim)}
+  .note{margin-top:18px;font-size:12px;color:var(--muted-2);border-left:2px solid var(--gold-dim);padding-left:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <img src="/assets/emblem.png" alt="ARGUS emblem" />
+      <div><b>ARGUS</b><span>TRADING SYSTEMS</span></div>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#products">Products</a>
+      <a href="https://www.mql5.com/en/users/hanwr28/seller" target="_blank" rel="noopener">MQL5 profile</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Live demo · runs in your browser</div>
+    <h1>Try the logic <em>before</em> you trust it.</h1>
+    <p class="lead">The same three rules the MT5 tools enforce, written once in plain JavaScript so you can test them here:
+      a position size that survives commission, a source audit that names the line, and a drawdown guard that actually acts.
+      Nothing is uploaded — every number stays in this tab.</p>
+    <div class="pill">● no account · no install · no data sent</div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="sizer">1 · Position sizer</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="audit">2 · Source audit</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="guard">3 · Drawdown guard</button>
+  </div>
+
+  <!-- ---------- SIZER ---------- -->
+  <section class="panel" id="p-sizer">
+    <div class="grid">
+      <div>
+        <h3>Inputs</h3>
+        <p class="hint">Commission is charged per lot, round turn. Missing it is the most common reason a "1%" trade ends up at 1.4%.</p>
+        <div class="row">
+          <div><label>Balance (USD)</label><input type="number" id="bal" value="10000" step="100"></div>
+          <div><label>Risk per trade (%)</label><input type="number" id="risk" value="1" step="0.1"></div>
+        </div>
+        <div class="row">
+          <div><label>Stop distance (points)</label><input type="number" id="sl" value="200" step="10"></div>
+          <div><label>Value per point / lot</label><input type="number" id="tickv" value="1" step="0.01"></div>
+        </div>
+        <div class="row">
+          <div><label>Commission per lot (round turn)</label><input type="number" id="comm" value="7" step="0.5"></div>
+          <div><label>Min lot step</label><input type="number" id="step" value="0.01" step="0.01"></div>
+        </div>
+      </div>
+      <div>
+        <h3>Result</h3>
+        <p class="hint">Rounded down, never up — the rounding direction is the difference between a rule and a wish.</p>
+        <div class="out">
+          <div class="sub">LOT TO SEND</div>
+          <div class="big" id="lotOut">0.00</div>
+          <div class="sub" id="riskOut">—</div>
+        </div>
+        <table>
+          <thead><tr><th>Rounding</th><th>Lot</th><th>Risk taken</th><th>Risk %</th></tr></thead>
+          <tbody id="roundTbl"></tbody>
+        </table>
+        <div class="note">Risk taken = lot × (stop points × value per point + commission). If it exceeds your limit, the size is wrong, not the market.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- AUDIT ---------- -->
+  <section class="panel" id="p-audit" hidden>
+    <div class="grid">
+      <div>
+        <h3>Paste an EA source</h3>
+        <p class="hint">Eight checks, same rules as the MT5 utility. The sample below is deliberately bad — edit it and run again.</p>
+        <textarea id="code" spellcheck="false"></textarea>
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <button id="runAudit">Run audit</button>
+          <button class="ghost" id="dlReport">Download .txt report</button>
+        </div>
+      </div>
+      <div>
+        <h3>Verdict</h3>
+        <div class="out">
+          <div class="score"><span class="n" id="scoreN">—</span><span class="sub" id="scoreVerdict"></span></div>
+        </div>
+        <div id="findings" class="out" style="max-height:320px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- GUARD ---------- -->
+  <section class="panel" id="p-guard" hidden>
+    <div class="grid">
+      <div>
+        <h3>Limits</h3>
+        <p class="hint">The guard is measured on floating equity, not on closed trades — that is the whole point.</p>
+        <div class="row">
+          <div><label>Daily loss limit (%)</label><input type="number" id="dlim" value="3" step="0.5"></div>
+          <div><label>Drawdown from peak (%)</label><input type="number" id="plim" value="8" step="0.5"></div>
+        </div>
+        <label>Today's result (% of balance): <span id="plVal" style="color:var(--gold-2)">0.00</span></label>
+        <input type="range" id="pl" min="-10" max="5" step="0.1" value="0" style="width:100%">
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <button class="ghost" id="stepPos">+0.5%</button>
+          <button class="ghost" id="negBad">-3.5%</button>
+          <button class="ghost" id="resetGuard">Reset day</button>
+        </div>
+      </div>
+      <div>
+        <h3>What the tool does</h3>
+        <div class="out">
+          <div class="sub">STATE</div>
+          <div class="big" id="guardState">OPEN</div>
+          <div class="sub" id="guardWhy">inside limits</div>
+        </div>
+        <div class="lock" id="lockBox">TRADING LOCKED — new entries refused, open exposure flattened. This event is written to the audit log.</div>
+        <div class="log" id="logBox">audit log —</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap" style="padding-left:0;padding-right:0">
+    <div>Interactive preview of the ARGUS logic. The MT5 utilities apply the same rules inside your terminal and write a dated report.</div>
+    <div class="note">Trading involves risk of loss. This page is a calculator and a rule simulator — it does not predict markets, does not connect to any broker, and sends nothing anywhere.</div>
+    <div style="margin-top:16px"><a href="/#products">← All ARGUS products</a> · <a href="https://www.mql5.com/en/market/product/216501" target="_blank" rel="noopener">Free EA Risk Auditor on MQL5 →</a></div>
+  </footer>
+</main>
+
+<script>
+/* ---------------- tabs ---------------- */
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = {sizer:document.getElementById('p-sizer'), audit:document.getElementById('p-audit'), guard:document.getElementById('p-guard')};
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected', String(x===t)));
+  Object.entries(panels).forEach(([k,el])=>el.hidden = (k !== t.dataset.tab));
+}));
+
+/* ---------------- sizer ---------------- */
+const $ = id => document.getElementById(id);
+function num(id, d){ const v = parseFloat($(id).value); return isFinite(v) ? v : d }
+function floorStep(v, step){ if(step<=0) return v; return Math.floor(v/step+1e-9)*step }
+function calcSizer(){
+  const bal=num('bal',10000), pct=num('risk',1), sl=num('sl',200), tickv=num('tickv',1), comm=num('comm',7), step=num('step',0.01);
+  const riskMoney = bal*pct/100;
+  const costPerLot = sl*tickv + comm;
+  const raw = costPerLot>0 ? riskMoney/costPerLot : 0;
+  const lot = floorStep(raw, step);
+  const taken = lot*costPerLot;
+  $('lotOut').textContent = lot.toFixed(2);
+  $('riskOut').textContent = ('risk requested $'+riskMoney.toFixed(2)+' · taken $'+taken.toFixed(2)+' ('+(taken/bal*100).toFixed(2)+'%)');
+  const rows = [
+    ['floor (this rule)', floorStep(raw,step), taken],
+    ['round', Math.round(raw/step)*step, 0],
+    ['ceil (danger)', Math.ceil(raw/step)*step, 0],
+  ].map(([name,l,t])=>{
+    const tk = (t || l*costPerLot);
+    return `<tr><td>${name}</td><td><b>${l.toFixed(2)}</b></td><td>$${tk.toFixed(2)}</td><td>${(tk/bal*100).toFixed(2)}%</td></tr>`;
+  }).join('');
+  $('roundTbl').innerHTML = rows;
+}
+['bal','risk','sl','tickv','comm','step'].forEach(id=>$(id).addEventListener('input',calcSizer));
+calcSizer();
+
+/* ---------------- source audit ---------------- */
+const SAMPLE = `// sample EA — deliberately unsafe
+input double LotMultiplier = 2.0;
+double lot = 0.10;
+void OnTick()
+{
+   if(СountOrders() == 0)
+   {
+      lot = lot * LotMultiplier;              // doubling after a loss
+      for(int i=0; i<5; i++)                 // grid: five levels, no cap
+         trade.Buy(lot, _Symbol, 0, 0, 0);    // no stop loss passed
+   }
+}
+// no spread check, no news filter, no magic number`;
+$('code').value = SAMPLE;
+
+function stripComments(text){
+  return text.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\/\/[^\n]*/g,'');
+}
+function auditCode(raw){
+  const src = stripComments(raw);
+  const lines = src.split(/\r?\n/);
+  const linesAll = raw.split(/\r?\n/);
+  const L = (re) => { for(let i=0;i<lines.length;i++){ if(re.test(lines[i])) return i+1 } return 0 };
+  const has = (re) => re.test(src);
+  const found = [];
+  let score = 100;
+
+  const mline = L(/(lot|lots|volume)\s*\*=\s*[\d.]/i) || L(/=\s*\w*lot\w*\s*\*\s*\w*(mult|factor|2)/i);
+  if(mline){ score -= 30; found.push(['hi', mline, "Martingale / lot doubling — the position grows after a loss"]); }
+  else found.push(['ok', '—', 'Martingale: not found']);
+
+  const tradeLine = L(/OrderSend\s*\(|\btrade\.(Buy|Sell)\s*\(/i);
+  const loopLine = L(/for\s*\([^)]*\)/);
+  if(loopLine && tradeLine && Math.abs(loopLine - tradeLine) <= 4){
+    score -= 20; found.push(['hi', loopLine, "Grid / basket exposure — repeated entries inside a loop, no hard cap"]);
+  } else found.push(['ok', '—', 'Grid: not found']);
+
+  const callLine = (() => { for(let i=0;i<lines.length;i++){ if(/OrderSend\s*\(|\btrade\.(Buy|Sell)\s*\(/i.test(lines[i])) return i+1 } return 0 })();
+  const callText = callLine ? lines[callLine-1] : '';
+  const slOk = /SetStopLoss|\bSL_[A-Z]|stop\s*loss\s*=/i.test(src) ||
+               /(?:OrderSend|\btrade\.(Buy|Sell))\s*\([^)]*,\s*(?!0(?:[,\s)]|$))[0-9]+(?:\.[0-9]+)?\s*[,)]/i.test(callText) ||
+               /\bsl\s*=\s*(?!0\b)[0-9]/i.test(callText);
+  if(callLine && !slOk){
+    score -= 22; found.push(['hi', callLine, "Stop loss — the trade call passes no stop, so the loss is unbounded"]);
+  } else {
+    found.push(['ok', callLine || '—', callLine ? 'Stop loss: present' : 'Stop loss: no trade call found, nothing to bound']);
+  }
+
+  if(!has(/risk\s*(percent|pct)|RiskPercent|risk\s*=\s*[^;\n]*[Bb]alance/i)){
+    score -= 10; found.push(['warn', 0, "Position sizing — fixed or doubled lots instead of a risk percent"]);
+  } else found.push(['ok', L(/risk/i), 'Risk-based sizing: found']);
+
+  if(!has(/SYMBOL_SPREAD|spread/i)){ score -= 7; found.push(['warn', 0, "Spread filter — nothing blocks a 40-point spread"]); }
+  else found.push(['ok', L(/spread/i), 'Spread filter: found']);
+
+  if(!has(/news/i)){ score -= 7; found.push(['warn', 0, "News filter — no pause around releases"]); }
+  else found.push(['ok', L(/news/i), 'News filter: found']);
+
+  if(!has(/magic/i)){ score -= 8; found.push(['warn', 0, "Magic number — trades cannot be separated from other tools"]); }
+  else found.push(['ok', L(/magic/i), 'Magic number: found']);
+
+  score = Math.max(0, Math.min(100, score));
+  return {score, found, verdict: score>=80?'LOW RISK':score>=50?'MEDIUM RISK':'HIGH RISK'};
+}
+function runAudit(){
+  const r = auditCode($('code').value);
+  const n = $('scoreN'); n.textContent = r.score+' / 100'; n.className = 'n' + (r.score>=80?' ok':'');
+  $('scoreVerdict').textContent = r.verdict + (r.score<50? ' — the position logic is not bounded':'');
+  $('findings').innerHTML = r.found.map(([cls,ln,msg])=>
+    `<div class="find ${cls}"><span class="ln">${ln?('L'+ln):'—'}</span><span>${msg}</span></div>`).join('');
+  window.__lastAudit = r;
+}
+$('runAudit').addEventListener('click',runAudit);
+$('dlReport').addEventListener('click',()=>{
+  const r = window.__lastAudit || auditCode($('code').value) || runAudit();
+  const r2 = window.__lastAudit;
+  const stamp = new Date().toISOString().replace('T',' ').slice(0,19);
+  const body = [
+    'ARGUS — EA RISK AUDITOR (browser preview)',
+    'Generated: '+stamp,
+    'Score: '+r2.score+' / 100',
+    'Verdict: '+r2.verdict,
+    '',
+    ...r2.found.map(([cls,ln,msg]) => (cls==='hi'?'!! ':cls==='warn'?'!  ':'OK ')+(ln?('L'+ln+' '):'')+msg),
+    '',
+    'This report was produced locally in the browser. The MT5 utility writes the same format next to the terminal.'
+  ].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body],{type:'text/plain'}));
+  a.download = 'ARGUS_audit_preview.txt'; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* ---------------- guard ---------------- */
+let logLines = [];
+function log(s){
+  const t = new Date().toTimeString().slice(0,8);
+  logLines.unshift(t+'  '+s);
+  $('logBox').textContent = 'audit log —\n'+logLines.slice(0,8).join('\n');
+}
+function updateGuard(){
+  const pl = parseFloat($('pl').value);
+  const dlim = parseFloat($('dlim').value) || 3;
+  const plim = parseFloat($('plim').value) || 8;
+  $('plVal').textContent = pl.toFixed(2);
+  let locked = false, why = 'inside limits';
+  if(pl <= -dlim){ locked = true; why = 'daily loss limit reached ('+dlim+'%)'; }
+  else if(pl <= -plim){ locked = true; why = 'drawdown from peak reached ('+plim+'%)'; }
+  $('guardState').textContent = locked ? 'LOCKED' : 'OPEN';
+  $('guardState').style.color = locked ? 'var(--bad)' : 'var(--gold)';
+  $('guardWhy').textContent = why;
+  $('lockBox').classList.toggle('on', locked);
+}
+$('pl').addEventListener('input', updateGuard);
+$('dlim').addEventListener('input', updateGuard);
+$('plim').addEventListener('input', updateGuard);
+$('stepPos').addEventListener('click',()=>{ $('pl').value = Math.min(5, parseFloat($('pl').value)+0.5); log('position closed +0.50%'); updateGuard(); });
+$('negBad').addEventListener('click',()=>{
+  $('pl').value = Math.max(-10, parseFloat($('pl').value)-3.5);
+  log('position closed -3.50% (floating loss measured)');
+  updateGuard();
+  if($('guardState').textContent==='LOCKED') log('GUARD: limit breached → entries refused, exposure flattened');
+});
+$('resetGuard').addEventListener('click',()=>{ $('pl').value=0; logLines=[]; $('logBox').textContent='audit log —'; updateGuard(); });
+updateGuard();
+</script>
+</body>
+</html>

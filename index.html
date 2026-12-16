@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ARGUS Trading Systems — Every eye on your edge</title>
 <meta name="description" content="Ten risk and backtest tools on the official MQL5 Market, plus an x402 API that sells on-chain intelligence to AI agents. No keys. Pay per call in USDC on Base." />
-<link rel="icon" href="assets/icon.png" />
+<link rel="icon" href="/assets/icon.png" />
+<meta name="google-site-verification" content="googleffe255673e023b27" />
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="ARGUS Trading Systems — Every eye on your edge"/>
+<meta property="og:description" content="Ten risk and backtest instruments on the official MQL5 Market, plus an x402 API that sells on-chain intelligence to AI agents."/>
+<meta property="og:image" content="https://hassan-bot.com/assets/og.png"/>
+<meta property="og:url" content="https://hassan-bot.com/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://hassan-bot.com/"/>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -116,6 +126,20 @@
     background:radial-gradient(circle,rgba(231,174,76,.10) 0%,rgba(231,174,76,.04) 35%,transparent 62%);
     filter:blur(20px);z-index:1;pointer-events:none}
   .hero-inner{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:120px 16px 80px;width:100%}
+  .filmstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+  .filmstrip a{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#070910;position:relative;display:block;transition:.18s}
+  .filmstrip a:hover{border-color:var(--gold-dim);transform:translateY(-2px)}
+  .filmstrip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.92}
+  .filmstrip span{display:block;padding:9px 11px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted)}
+  .filmstrip b{position:absolute;inset-inline-end:8px;top:8px;background:rgba(5,6,10,.82);border:1px solid var(--line);
+    border-radius:999px;padding:2px 9px;font-family:var(--mono);font-size:10.5px;color:var(--gold2)}
+  #film{padding:26px 0 10px}
+  #film,#products,#api,#story,#contact{scroll-margin-top:104px}
+  .film-frame{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;
+    box-shadow:0 30px 80px -40px rgba(231,174,76,.35)}
+  .film-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+  .film-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  @media(max-width:880px){.film-actions{margin-top:14px}}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;
     text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:7px 14px;
     background:rgba(231,174,76,.05)}
@@ -292,7 +316,10 @@
   <div class="nav">
     <a class="brand" href="#top" id="brand"><span class="brand-logo" id="brandEmblem"><img src="assets/emblem.png" alt="ARGUS emblem" /><i class="glint"></i></span><span class="brand-word"><img src="assets/wordmark.png" alt="ARGUS" /></span></a>
     <nav class="links">
-      <a href="#products">Products</a>
+      <a href="#film">Watch</a>
+      <a href="#products">Products</a><a href="/services/">Services</a>
+      <a href="/services/ea-autopsy/">EA Autopsy</a><a href="/blog/">Notes</a>
+      <a href="/demo/">Live demo</a>
       <a href="#api">API</a>
       <a href="#story">About</a>
       <a href="#contact">Contact</a>
@@ -331,6 +358,42 @@
 
   <!-- TICKER -->
   <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+  <!-- FILM (self-hosted, no YouTube) -->
+  <section id="film">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">30 seconds · no narration</span>
+          <h2>See the auditor run.</h2>
+          <p>One pass over an EA: static audit, live panel, then the report it writes. Recorded from the actual tool, not a mock-up.</p>
+        </div>
+        <div class="film-actions">
+          <a class="btn" href="/demo/">Try the logic yourself ↘</a>
+          <a class="btn btn-ghost" href="https://www.mql5.com/en/market/product/216501" target="_blank" rel="noopener">Free on MQL5 ↗</a>
+        </div>
+      </div>
+      <div class="film-frame reveal">
+        <video id="filmVid" controls playsinline preload="metadata"
+               poster="/media/ea-risk-auditor-poster.jpg" width="1280" height="720">
+          <source src="/media/ea-risk-auditor-1080.mp4" type="video/mp4">
+          Your browser does not support embedded video — <a href="/media/ea-risk-auditor-1080.mp4">download the file</a>.
+        </video>
+      </div>
+      <div class="filmstrip" aria-label="Product films">
+          <a href="/products/rigorcheck/"><img src="/media/products/rigorcheck-v3.jpg" alt="RIGORCHECK" loading="lazy"><b>$59</b><span>RIGORCHECK</span></a>
+          <a href="/products/drawdown-limiter/"><img src="/media/products/drawdown-limiter-v3.jpg" alt="DRAWDOWN LIMITER" loading="lazy"><b>$35</b><span>DRAWDOWN LIMITER</span></a>
+          <a href="/products/prop-challenge-tracker/"><img src="/media/products/prop-challenge-tracker-v3.jpg" alt="PROP CHALLENGE TRACKER" loading="lazy"><b>$30</b><span>PROP CHALLENGE TRACKER</span></a>
+          <a href="/products/risk-lot-trade-panel/"><img src="/media/products/risk-lot-trade-panel-v3.jpg" alt="RISK LOT TRADE PANEL" loading="lazy"><b>$35</b><span>RISK LOT TRADE PANEL</span></a>
+          <a href="/products/trade-journal-forensics/"><img src="/media/products/trade-journal-forensics-v3.jpg" alt="TRADE JOURNAL FORENSICS" loading="lazy"><b>$30</b><span>TRADE JOURNAL FORENSICS</span></a>
+          <a href="/products/session-and-news-guard/"><img src="/media/products/session-and-news-guard-v3.jpg" alt="SESSION & NEWS GUARD" loading="lazy"><b>$35</b><span>SESSION & NEWS GUARD</span></a>
+          <a href="/products/session-and-key-levels-pro/"><img src="/media/products/session-and-key-levels-pro-v3.jpg" alt="SESSION & KEY LEVELS PRO" loading="lazy"><b>$30</b><span>SESSION & KEY LEVELS PRO</span></a>
+          <a href="/products/ea-risk-governor/"><img src="/media/products/ea-risk-governor-v3.jpg" alt="EA RISK GOVERNOR" loading="lazy"><b>$79</b><span>EA RISK GOVERNOR</span></a>
+          <a href="/products/copyproof/"><img src="/media/products/copyproof-v3.jpg" alt="COPYPROOF" loading="lazy"><b>$69</b><span>COPYPROOF</span></a>
+          <a href="/products/repaintguard/"><img src="/media/products/repaintguard-v3.jpg" alt="REPAINTGUARD" loading="lazy"><b>$39</b><span>REPAINTGUARD</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- PRODUCTS -->
   <section id="products">
@@ -431,6 +494,7 @@
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://www.fiverr.com/hanwr28" target="_blank" rel="noopener">Hire on Fiverr <span>→</span></a>
           <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~hanwr28" target="_blank" rel="noopener">Upwork</a>
+          <a class="btn btn-ghost" href="/demo/">Try the live demo</a>
           <a class="btn btn-ghost" href="https://www.mql5.com/en/users/hanwr28" target="_blank" rel="noopener">MQL5 profile</a>
         </div>
       </div>
@@ -450,30 +514,31 @@
   </div>
 </footer>
 
-<script src="assets/three.min.js"></script>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/ambient.js" defer></script>
 <script>
 /* ---------------- data ---------------- */
 const PRODUCTS = [
-  {n:"01", t:"RigorCheck", d:"Reads your optimization export and scores how much of the result is structure — and how much is curve-fitted luck.", p:"$59", id:"213560"},
-  {n:"02", t:"DrawDown Limiter", d:"Daily, weekly and peak-based loss limits, enforced every second with a clean chart panel.", p:"$35", id:"213572"},
-  {n:"03", t:"Prop Challenge Tracker", d:"A day-by-day challenge ledger persisted to disk — every figure traceable to its reference.", p:"$30", id:"213715"},
-  {n:"04", t:"Risk Lot Trade Panel", d:"Pre-flight checks and lot math you can verify before the order leaves the panel.", p:"$35", id:"213731"},
-  {n:"05", t:"Trade Journal Forensics", d:"Turns your history into evidence: session edges, hold-time decay, mistake clusters.", p:"$30", id:"213732"},
-  {n:"06", t:"Session & News Guard", d:"Blocks entries into session gaps and high-impact news windows, on your rules.", p:"$35", id:"213734"},
-  {n:"07", t:"Session & Key Levels Pro", d:"PDH/PDL, PWH/PWL and session boxes with touch alerts — no repainting.", p:"$30", id:"213739"},
-  {n:"08", t:"EA Risk Governor", d:"Portfolio-level exposure and correlation caps across every EA on the account.", p:"$79", id:"213848"},
-  {n:"09", t:"CopyProof", d:"A copier safety firewall: verifies lot scaling, slippage and symbol mapping before copying.", p:"$69", id:"213851"},
-  {n:"10", t:"RepaintGuard", d:"Measures repainting on ANY indicator and freezes the evidence.", p:"$39", id:"213852"},
+  {n:"01", t:"RigorCheck", d:"Reads your optimization export and scores how much of the result is structure — and how much is curve-fitted luck.", p:"$59", id:"213560", slug:"rigorcheck"},
+  {n:"02", t:"DrawDown Limiter", d:"Daily, weekly and peak-based loss limits, enforced every second with a clean chart panel.", p:"$35", id:"213572", slug:"drawdown-limiter"},
+  {n:"03", t:"Prop Challenge Tracker", d:"A day-by-day challenge ledger persisted to disk — every figure traceable to its reference.", p:"$30", id:"213715", slug:"prop-challenge-tracker"},
+  {n:"04", t:"Risk Lot Trade Panel", d:"Pre-flight checks and lot math you can verify before the order leaves the panel.", p:"$35", id:"213731", slug:"risk-lot-trade-panel"},
+  {n:"05", t:"Trade Journal Forensics", d:"Turns your history into evidence: session edges, hold-time decay, mistake clusters.", p:"$30", id:"213732", slug:"trade-journal-forensics"},
+  {n:"06", t:"Session & News Guard", d:"Blocks entries into session gaps and high-impact news windows, on your rules.", p:"$35", id:"213734", slug:"session-and-news-guard"},
+  {n:"07", t:"Session & Key Levels Pro", d:"PDH/PDL, PWH/PWL and session boxes with touch alerts — no repainting.", p:"$30", id:"213739", slug:"session-and-key-levels-pro"},
+  {n:"08", t:"EA Risk Governor", d:"Portfolio-level exposure and correlation caps across every EA on the account.", p:"$79", id:"213848", slug:"ea-risk-governor"},
+  {n:"09", t:"CopyProof", d:"A copier safety firewall: verifies lot scaling, slippage and symbol mapping before copying.", p:"$69", id:"213851", slug:"copyproof"},
+  {n:"10", t:"RepaintGuard", d:"Measures repainting on ANY indicator and freezes the evidence.", p:"$39", id:"213852", slug:"repaintguard"},
 ];
 
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p => `
-  <a class="card reveal" href="https://www.mql5.com/en/market/product/${p.id}" target="_blank" rel="noopener">
+  <a class="card reveal" href="/products/${p.slug}/" target="_blank" rel="noopener">
     <div class="bp"></div>
     <span class="num">${p.n} / 10</span>
     <h3>${p.t}</h3>
     <p>${p.d}</p>
-    <div class="row"><span class="price">${p.p}</span><span class="go">MQL5 Market <i>↗</i></span></div>
+    <div class="row"><span class="price">${p.p}</span><span class="go">View details <i>→</i></span></div>
   </a>`).join('');
 
 /* ---------------- reveal on scroll + scroll-driven life ---------------- */
@@ -608,265 +673,7 @@ addEventListener('scroll',()=>hdr.classList.toggle('scrolled', scrollY>24),{pass
     });
   },{passive:true});
 
-/* ================= THREE.JS CINEMATIC HERO — fly through the ARGUS gate ================= */
-(()=>{
-  const cv=document.getElementById('eye');
-  if(!window.THREE || !cv) return;
-  let renderer;
-  try{
-    renderer=new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
-  }catch(e){ console.warn('WebGL init failed — 2D fallback', e); return; }
-  window.__ARGUS_3D=true;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));
-  renderer.setClearColor(0x000000,0);
-
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x05060a, 0.020);
-
-  const camera=new THREE.PerspectiveCamera(62,1,0.1,300);
-  camera.position.set(0,0,2);
-
-  // soft round sprite
-  function dotTexture(){
-    const s=64,c=document.createElement('canvas'); c.width=c.height=s;
-    const g=c.getContext('2d');
-    const grd=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
-    grd.addColorStop(0,'rgba(255,244,214,1)');
-    grd.addColorStop(.35,'rgba(246,207,138,.85)');
-    grd.addColorStop(1,'rgba(231,174,76,0)');
-    g.fillStyle=grd; g.beginPath(); g.arc(s/2,s/2,s/2,0,Math.PI*2); g.fill();
-    const t=new THREE.CanvasTexture(c); t.needsUpdate=true; return t;
-  }
-  const dot=dotTexture();
-
-  // ---- iris rings (the gate)
-  const iris=new THREE.Group();
-  const RINGS=7, GAP=6.5, Z0=-6;
-  for(let i=0;i<RINGS;i++){
-    const radius=4.6-i*0.26;
-    const geo=new THREE.TorusGeometry(radius, i===0?0.03:0.016, 6, 180);
-    const mat=new THREE.MeshBasicMaterial({
-      color: i%2===0?0xe7ae4c:0xf6cf8a,
-      transparent:true, opacity:0.55-i*0.045,
-      blending:THREE.AdditiveBlending, depthWrite:false
-    });
-    const ring=new THREE.Mesh(geo,mat);
-    ring.position.z=Z0-i*GAP;
-    ring.rotation.z=Math.random()*Math.PI;
-    ring.userData.spin=(Math.random()<.5?-1:1)*(0.04+Math.random()*0.12);
-    iris.add(ring);
-  }
-  scene.add(iris);
-
-  // ---- iris fibers
-  const fpos=[], FIB=560;
-  for(let i=0;i<FIB;i++){
-    const plane=Z0-Math.floor(Math.random()*RINGS)*GAP;
-    const a=Math.random()*Math.PI*2;
-    const r0=1.1+Math.random()*0.9;
-    const r1=2.6+Math.random()*2.0;
-    const zz=plane+(Math.random()-.5)*1.1;
-    fpos.push(Math.cos(a)*r0, Math.sin(a)*r0*0.62, zz, Math.cos(a)*r1, Math.sin(a)*r1*0.62, zz);
-  }
-  const fiberGeo=new THREE.BufferGeometry();
-  fiberGeo.setAttribute('position', new THREE.Float32BufferAttribute(fpos,3));
-  const fibers=new THREE.LineSegments(fiberGeo, new THREE.LineBasicMaterial({
-    color:0xb8873a, transparent:true, opacity:0.20, blending:THREE.AdditiveBlending, depthWrite:false
-  }));
-  scene.add(fibers);
-
-  // ---- gold dust
-  const P=4200, pgeo=new THREE.BufferGeometry(), ppos=new Float32Array(P*3);
-  for(let i=0;i<P;i++){
-    const a=Math.random()*Math.PI*2, r=1.4+Math.random()*9.5;
-    ppos[i*3]=Math.cos(a)*r;
-    ppos[i*3+1]=Math.sin(a)*r*0.75;
-    ppos[i*3+2]=7-Math.random()*74;
-  }
-  pgeo.setAttribute('position', new THREE.BufferAttribute(ppos,3));
-  const points=new THREE.Points(pgeo, new THREE.PointsMaterial({
-    size:0.085, map:dot, transparent:true, opacity:0.9, depthWrite:false,
-    blending:THREE.AdditiveBlending, sizeAttenuation:true, color:0xf6cf8a
-  }));
-  scene.add(points);
-
-  // ---- pupil light at the far end
-  const glow=new THREE.Sprite(new THREE.SpriteMaterial({
-    map:dot, color:0xffe0a0, transparent:true, opacity:0.55,
-    blending:THREE.AdditiveBlending, depthWrite:false
-  }));
-  glow.scale.set(7,7,1); glow.position.set(0,0,-54);
-  scene.add(glow);
-
-  function size(){
-    const w=cv.clientWidth||innerWidth, h=cv.clientHeight||innerHeight;
-    renderer.setSize(w,h,false);
-    camera.aspect=w/h; camera.updateProjectionMatrix();
-  }
-  size(); addEventListener('resize',size);
-
-  let mx=0,my=0,tx=0,ty=0,scrollP=0,camZ=2,running=false,raf=null,t=0;
-  addEventListener('pointermove',e=>{
-    tx=(e.clientX/innerWidth-0.5)*2;
-    ty=(e.clientY/innerHeight-0.5)*2;
-  },{passive:true});
-
-  const onScroll=()=>{
-    const max=document.documentElement.scrollHeight-innerHeight;
-    scrollP=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    const scrim=document.querySelector('#bg .scrim');
-    if(scrim) scrim.style.opacity=String(Math.min(1, Math.max(0,(scrollP-0.06)*1.25)));
-  };
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
-  const arr=pgeo.attributes.position.array;
-  function frame(){
-    if(!running) return;
-    t+=0.01;
-    mx+=(tx-mx)*0.05; my+=(ty-my)*0.05;
-
-    const targetZ=2-scrollP*22;
-    camZ+=(targetZ-camZ)*0.075;
-    camera.position.set(mx*1.1, -my*0.7, camZ);
-    camera.lookAt(0,0,camZ-30);
-
-    iris.children.forEach(r=>{
-      r.rotation.z+=r.userData.spin*0.01;
-      r.position.z+=0.010+scrollP*0.030;
-      if(r.position.z>7) r.position.z-=RINGS*GAP;
-    });
-    fibers.rotation.z+=0.0007;
-
-    for(let i=0;i<P;i++){
-      arr[i*3+2]+=0.018+scrollP*0.09;
-      if(arr[i*3+2]>7) arr[i*3+2]=-66;
-    }
-    pgeo.attributes.position.needsUpdate=true;
-
-    glow.material.opacity=0.30+0.5*scrollP+0.07*Math.sin(t*2);
-
-    renderer.render(scene,camera);
-    raf=requestAnimationFrame(frame);
-  }
-
-  function start(){ if(!running){ running=true; if(!raf) frame(); } }
-  function stop(){ running=false; if(raf){cancelAnimationFrame(raf); raf=null;} }
-
-  new IntersectionObserver(es=>{ es[0].isIntersecting && !document.hidden ? start() : stop(); },{threshold:0}).observe(cv);
-  document.addEventListener('visibilitychange',()=>{ document.hidden ? stop() : start(); });
-
-  if(reduce){ renderer.render(scene,camera); } else start();
-})();
-
-/* ---------------- 2D fallback eye (used only if WebGL is unavailable) ---------------- */
-(()=>{
-  if(window.__ARGUS_3D) return;
-  const cv=document.getElementById('eye'), ctx=cv.getContext('2d',{alpha:true});
-  if(!ctx) return;
-  let W=0,H=0,DPR=1, pts=[], t=0, mx=0,my=0, tx=0,ty=0, raf=null, visible=true;
-  let scrollP = 0, smoothScroll = 0;   // 0 → 1 as you scroll through the hero
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function build(){
-    DPR=Math.min(devicePixelRatio||1,1.6);
-    W=cv.clientWidth; H=cv.clientHeight;
-    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    const count = Math.min(1600, Math.floor(W*H/900));
-    pts=[];
-    for(let i=0;i<count;i++){
-      const a=Math.random()*Math.PI*2;
-      const ring=Math.random();
-      pts.push({
-        a,
-        r:(0.10 + ring*0.34) + (Math.random()-0.5)*0.05,  // ring radius
-        z:Math.random(),                                    // depth 0(far)→1(near)
-        sp:(0.015+Math.random()*0.06)*(Math.random()<.5?-1:1),
-        s:Math.random()*1.6+0.3,
-        o:Math.random()*0.55+0.12
-      });
-    }
-  }
-
-  function draw(){
-    if(!visible) return;
-    t+=0.005;
-    tx+=(mx-tx)*0.055; ty+=(my-ty)*0.045;
-    // smooth scroll progress across the first viewport
-    smoothScroll += (scrollP - smoothScroll)*0.08;
-
-    ctx.clearRect(0,0,W,H);
-    const cx=W*(W>900?0.62:0.5) + tx*0.07, cy=H*0.47 + ty*0.05;
-    const R=Math.min(W,H)*(W>900?0.32:0.38);
-
-    // ---- aura: intensifies as you approach the pupil
-    const pulse = 1 + Math.sin(t*0.7)*0.1;
-    const g=ctx.createRadialGradient(cx,cy,R*0.04,cx,cy,R*(1.05 + smoothScroll*0.5));
-    g.addColorStop(0,`rgba(231,174,76,${0.10 + smoothScroll*0.22})`);
-    g.addColorStop(0.45,`rgba(231,174,76,${0.04 + smoothScroll*0.08})`);
-    g.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-
-    // ---- iris rings: expand as you fly in
-    for(let k=0;k<3;k++){
-      ctx.beginPath();
-      const pr = R*(0.24+k*0.09)*(1+Math.sin(t*0.5+k)*0.03) * (1 + smoothScroll*(0.6+k*0.35));
-      ctx.arc(cx,cy,pr,0,Math.PI*2);
-      ctx.strokeStyle=`rgba(231,174,76,${(0.20-k*0.05)+0.05*Math.sin(t+k) + smoothScroll*0.12})`;
-      ctx.lineWidth=1.1; ctx.stroke();
-    }
-
-    // ---- particles in 3D: z moves toward viewer with scroll → tunnel rush
-    for(const p of pts){
-      p.a += p.sp*0.0045;
-      // depth: base drift + scroll pushes particles toward the camera
-      p.z += 0.0012 + smoothScroll*0.012;
-      if(p.z>1) p.z -= 1;
-
-      // perspective projection: near particles fly outward
-      const persp = 1 / (1.15 - p.z*0.95);          // 1→~6 as z→1
-      const baseR = p.r * R;
-      const r = baseR * persp * (1 + smoothScroll*0.85);
-      const wob = Math.sin(t*1.6+p.a*2.2)*0.01*R;
-      const x = cx + Math.cos(p.a)*(r+wob);
-      const y = cy + Math.sin(p.a)*(r+wob)*0.6;
-
-      const alpha = Math.min(0.85, p.o * (0.35 + p.z*0.9) * (0.8+0.2*Math.sin(t+p.a)));
-      const size  = p.s * (0.7 + p.z*1.4);
-
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(231,174,76,${alpha})`;
-      ctx.arc(x, y, size, 0, Math.PI*2);
-      ctx.fill();
-
-      // streak for near particles (motion blur feel)
-      if(p.z>0.72){
-        ctx.beginPath();
-        ctx.strokeStyle=`rgba(246,207,138,${alpha*0.35})`;
-        ctx.lineWidth=size*0.7;
-        ctx.moveTo(x,y);
-        ctx.lineTo(cx + Math.cos(p.a)*(r*0.82), cy + Math.sin(p.a)*(r*0.82)*0.6);
-        ctx.stroke();
-      }
-    }
-    raf=requestAnimationFrame(draw);
-  }
-
-  const onScroll = ()=>{
-    const max=document.documentElement.scrollHeight-innerHeight;
-    scrollP = max>0 ? Math.min(1, Math.max(0, scrollY/max)) : 0;
-  };
-  addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting; if(visible&&!raf&&!reduce) draw(); if(!visible&&raf){cancelAnimationFrame(raf);raf=null;}
-  },{threshold:0}).observe(cv);
-
-  addEventListener('pointermove',e=>{ mx=(e.clientX/W-0.5)*2; my=(e.clientY/H-0.5)*2; },{passive:true});
-  addEventListener('resize',()=>{build(); if(reduce){ctx.clearRect(0,0,W,H);} });
-  build(); if(!reduce) draw();
-})();
+/* ambient background loaded from /assets/ambient.js */
 
 /* ---------------- global mouse glow (page feels alive) ---------------- */
 (()=>{
@@ -943,5 +750,6 @@ document.querySelectorAll('.stat b').forEach(el=>statIO.observe(el));
   el.innerHTML = one+one;
 })();
 </script>
+<script>addEventListener('load',function(){try{var b=JSON.stringify({p:location.pathname,r:document.referrer,d:innerWidth<760?'m':'d'});navigator.sendBeacon?navigator.sendBeacon('/api/beacon',b):fetch('/api/beacon',{method:'POST',body:b,keepalive:true});}catch(e){}});</script>
 </body>
 </html>
